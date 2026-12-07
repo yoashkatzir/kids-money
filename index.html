@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כסף קטן, חלומות גדולים | חינוך פיננסי לילדים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2a44; --muted:#5b6782; --bg:#fffaf2; --card:#ffffff;
+    --yellow:#ffc93c; --green:#2bb673; --blue:#3a86ff; --pink:#ff6b9a; --purple:#8e6cff;
+    --radius:22px; --shadow:0 10px 30px rgba(31,42,68,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Rubik",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{padding:90px 0}
+  h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:14px;text-align:center}
+  .lead{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 46px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.9);backdrop-filter:blur(8px);border-bottom:1px solid #f0e6d6}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;gap:8px;align-items:center}
+  nav ul{list-style:none;display:flex;gap:26px}
+  nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
+  nav ul a:hover{color:var(--ink)}
+  @media(max-width:760px){nav ul{display:none}}
+
+  /* hero */
+  .hero{padding:70px 0 90px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .tag{display:inline-block;background:#fff0c7;color:#9a6a00;font-weight:700;padding:6px 14px;border-radius:99px;font-size:15px;margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,6vw,64px);line-height:1.1;font-weight:800;margin-bottom:20px}
+  .hero h1 span{color:var(--green)}
+  .hero p{color:var(--muted);font-size:20px;margin-bottom:30px;max-width:520px}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:99px;border:none;cursor:pointer;font-family:inherit;font-size:17px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-inline-start:10px}
+  .hero-art{position:relative;height:380px}
+  .blob{position:absolute;inset:20px;background:var(--yellow);border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
+  .pig{position:absolute;inset:0;display:grid;place-items:center;font-size:170px;animation:bob 3s ease-in-out infinite}
+  .coin{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe88a,#f5b400);border:3px solid #d99a00;color:#8a5a00;font-weight:800;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 8px rgba(0,0,0,.15);animation:fall 3.2s linear infinite}
+  .coin:nth-child(3){right:22%;animation-delay:.8s}
+  .coin:nth-child(4){right:55%;animation-delay:1.9s}
+  .coin:nth-child(5){right:75%;animation-delay:2.6s}
+  @keyframes bob{50%{transform:translateY(-12px)}}
+  @keyframes fall{0%{top:-40px;opacity:0}15%{opacity:1}70%{opacity:1}100%{top:55%;opacity:0}}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{height:280px}.pig{font-size:130px}}
+
+  /* pillars */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  @media(max-width:960px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.grid4{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow);transition:transform .2s}
+  .card:hover{transform:translateY(-6px)}
+  .icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:32px;margin-bottom:18px}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:16px}
+
+  /* jars */
+  .jars-sec{background:#eef6ff}
+  .jars-box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:36px;max-width:900px;margin:0 auto}
+  .amount-row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+  .amount-row label{font-weight:700}
+  .amount-row input{font-family:inherit;font-size:22px;font-weight:700;width:150px;padding:10px 14px;border:2px solid #dbe5f5;border-radius:14px;text-align:center}
+  .jars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:640px){.jars{grid-template-columns:1fr}}
+  .jar{text-align:center}
+  .jar-glass{height:190px;border:4px solid #cfd9ea;border-top:none;border-radius:0 0 30px 30px;position:relative;overflow:hidden;margin:0 auto 12px;width:140px;background:#f8fbff}
+  .jar-glass::before{content:"";position:absolute;top:0;left:-8px;right:-8px;height:12px;background:#cfd9ea;border-radius:6px}
+  .fill{position:absolute;bottom:0;left:0;right:0;transition:height .6s cubic-bezier(.3,1.4,.5,1)}
+  .jar h4{font-size:20px}
+  .jar .sum{font-size:26px;font-weight:800}
+  .jar small{color:var(--muted);display:block}
+  .jar input[type=range]{width:140px;margin-top:8px}
+  .note{text-align:center;color:var(--muted);margin-top:22px;font-size:15px}
+
+  /* compound */
+  .calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+  @media(max-width:860px){.calc{grid-template-columns:1fr}}
+  .controls{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .ctrl{margin-bottom:22px}
+  .ctrl label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+  .ctrl label b{color:var(--green)}
+  input[type=range]{width:100%;accent-color:var(--green)}
+  .result{background:linear-gradient(135deg,#2bb673,#1d9a5f);color:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .result .big{font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1.1}
+  .chart{display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:22px}
+  .bar{flex:1;border-radius:6px 6px 0 0;background:rgba(255,255,255,.35);position:relative;transition:height .4s}
+  .bar i{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:6px 6px 0 0;transition:height .4s}
+  .legend{display:flex;gap:18px;margin-top:12px;font-size:14px;opacity:.95}
+  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+  .legend .a::before{background:#fff}.legend .b::before{background:rgba(255,255,255,.35)}
+
+  /* ages */
+  .ages-sec{background:#fff4f8}
+  .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .tab{font-family:inherit;font-size:17px;font-weight:700;padding:12px 22px;border-radius:99px;border:2px solid #f3cadb;background:#fff;cursor:pointer;color:var(--ink)}
+  .tab.on{background:var(--pink);border-color:var(--pink);color:#fff}
+  .panel{display:none;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:34px;max-width:820px;margin:0 auto}
+  .panel.on{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+  .panel h3{font-size:24px;margin-bottom:14px}
+  .panel ul{list-style:none}
+  .panel li{padding:10px 0;border-bottom:1px dashed #eee;display:flex;gap:12px}
+  .panel li:last-child{border:none}
+
+  /* quiz */
+  .quiz{max-width:720px;margin:0 auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:36px;text-align:center}
+  .progress{height:10px;background:#f0eefc;border-radius:99px;overflow:hidden;margin-bottom:24px}
+  .progress div{height:100%;background:var(--purple);width:0;transition:width .4s}
+  .q{font-size:24px;font-weight:700;margin-bottom:24px}
+  .opts{display:grid;gap:12px}
+  .opt{font-family:inherit;font-size:18px;padding:16px;border-radius:16px;border:2px solid #e6e1fb;background:#faf9ff;cursor:pointer;text-align:right;color:var(--ink);transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--purple)}
+  .opt.right{background:#e3f8ec;border-color:var(--green)}
+  .opt.wrong{background:#ffe8ee;border-color:var(--pink)}
+  .explain{margin-top:18px;color:var(--muted);min-height:28px}
+  .final{font-size:64px}
+
+  /* tips */
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.tips{grid-template-columns:1fr}}
+  .tip{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-top:6px solid var(--yellow)}
+  .tip:nth-child(2){border-color:var(--blue)}.tip:nth-child(3){border-color:var(--green)}
+  .tip:nth-child(4){border-color:var(--pink)}.tip:nth-child(5){border-color:var(--purple)}
+  .tip b{display:block;font-size:20px;margin-bottom:6px}
+  .tip p{color:var(--muted);font-size:16px}
+
+  footer{background:var(--ink);color:#c9d1e4;text-align:center;padding:50px 0;font-size:16px}
+  footer strong{color:#fff;font-size:22px;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">🐷 כסף קטן, חלומות גדולים</a>
+    <ul>
+      <li><a href="#pillars">היסודות</a></li>
+      <li><a href="#jars">שלוש הצנצנות</a></li>
+      <li><a href="#grow">הכסף גדל</a></li>
+      <li><a href="#ages">לפי גיל</a></li>
+      <li><a href="#quiz">חידון</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">חינוך פיננסי לילדים ולהורים</span>
+      <h1>לומדים להתנהל עם כסף <span>מגיל צעיר</span></h1>
+      <p>הרגלים טובים עם כסף נבנים כבר בגן ובבית הספר. כאן תמצאו כלים פשוטים, משחקים ורעיונות שיעזרו לילדים להבין איך מרוויחים, חוסכים, מוציאים ונותנים.</p>
+      <a href="#jars" class="btn">בואו נתחיל</a>
+      <a href="#quiz" class="btn alt">לחידון</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="pig">🐷</div>
+      <div class="coin">₪</div>
+      <div class="coin">₪</div>
+      <div class="coin">₪</div>
+    </div>
+  </div>
+</header>
+
+<section id="pillars">
+  <div class="wrap">
+    <h2>ארבעת היסודות של כסף</h2>
+    <p class="lead">כל מה שילד צריך לדעת על כסף מתחיל בארבע פעולות פשוטות.</p>
+    <div class="grid4">
+      <div class="card"><div class="icon" style="background:#fff0c7">💪</div><h3>מרוויחים</h3><p>כסף מגיע מעבודה ומאמץ. מטלות קטנות בבית או מכירת לימונדה מלמדות שלכסף יש ערך.</p></div>
+      <div class="card"><div class="icon" style="background:#dff6ea">🏦</div><h3>חוסכים</h3><p>שמים בצד חלק מהכסף בשביל מטרה שחשובה לנו. סבלנות היום היא שמחה גדולה מחר.</p></div>
+      <div class="card"><div class="icon" style="background:#e3eeff">🛒</div><h3>מוציאים בחוכמה</h3><p>לפני שקונים שואלים: אני צריך את זה או רק רוצה? משווים מחירים ומחליטים בעצמנו.</p></div>
+      <div class="card"><div class="icon" style="background:#ffe6ef">💝</div><h3>נותנים</h3><p>חלק מהכסף אפשר לתת לאחרים: תרומה, מתנה לחבר או עזרה למי שצריך.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="jars" class="jars-sec">
+  <div class="wrap">
+    <h2>שיטת שלוש הצנצנות</h2>
+    <p class="lead">כמה קיבלתם דמי כיס? כתבו את הסכום, הזיזו את המחוונים וראו איך הכסף מתחלק.</p>
+    <div class="jars-box">
+      <div class="amount-row">
+        <label for="amount">דמי הכיס שלי:</label>
+        <input id="amount" type="number" min="0" value="50"> <span>₪</span>
+      </div>
+      <div class="jars">
+        <div class="jar">
+          <div class="jar-glass"><div class="fill" id="f0" style="background:var(--green)"></div></div>
+          <h4>🏦 לחסוך</h4><div class="sum" id="s0"></div>
+          <input type="range" min="0" max="100" value="50" id="r0" aria-label="אחוז לחיסכון"><small id="p0"></small>
+        </div>
+        <div class="jar">
+          <div class="jar-glass"><div class="fill" id="f1" style="background:var(--blue)"></div></div>
+          <h4>🛒 להוציא</h4><div class="sum" id="s1"></div>
+          <input type="range" min="0" max="100" value="40" id="r1" aria-label="אחוז להוצאה"><small id="p1"></small>
+        </div>
+        <div class="jar">
+          <div class="jar-glass"><div class="fill" id="f2" style="background:var(--pink)"></div></div>
+          <h4>💝 לתת</h4><div class="sum" id="s2"></div>
+          <input type="range" min="0" max="100" value="10" id="r2" aria-label="אחוז לנתינה"><small id="p2"></small>
+        </div>
+      </div>
+      <p class="note">טיפ: חלוקה פופולרית היא 50% לחיסכון, 40% להוצאה ו־10% לנתינה. אין תשובה אחת נכונה, העיקר לתכנן.</p>
+    </div>
+  </div>
+</section>
+
+<section id="grow">
+  <div class="wrap">
+    <h2>הקסם של ריבית דריבית</h2>
+    <p class="lead">כשחוסכים לאורך זמן, הכסף מרוויח כסף, ואז גם הרווח מרוויח. נסו בעצמכם!</p>
+    <div class="calc">
+      <div class="controls">
+        <div class="ctrl"><label>חיסכון חודשי <b id="vMonthly"></b></label><input type="range" id="monthly" min="10" max="500" step="10" value="50"></div>
+        <div class="ctrl"><label>מספר שנים <b id="vYears"></b></label><input type="range" id="years" min="1" max="20" value="10"></div>
+        <div class="ctrl"><label>תשואה שנתית <b id="vRate"></b></label><input type="range" id="rate" min="0" max="8" step="0.5" value="4"></div>
+        <small style="color:var(--muted)">הדמיה לימודית בלבד. תשואה אמיתית משתנה ואינה מובטחת.</small>
+      </div>
+      <div class="result">
+        <div>בסוף התקופה יהיו לכם</div>
+        <div class="big" id="total"></div>
+        <div id="split" style="opacity:.9"></div>
+        <div class="chart" id="chart"></div>
+        <div class="legend"><span class="a">הכסף שהפקדתם</span><span class="b">הרווח מהריבית</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ages" class="ages-sec">
+  <div class="wrap">
+    <h2>מה מלמדים בכל גיל?</h2>
+    <p class="lead">מדריך קצר להורים: רעיונות שמתאימים לשלב ההתפתחותי של הילד.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-p="a1">3–5</button>
+      <button class="tab" data-p="a2">6–9</button>
+      <button class="tab" data-p="a3">10–13</button>
+      <button class="tab" data-p="a4">14+</button>
+    </div>
+    <div class="panel on" id="a1"><h3>🧸 גיל הגן</h3><ul>
+      <li>💰 <span>מכירים מטבעות ושטרות: משחקים בחנות עם כסף אמיתי או צעצוע.</span></li>
+      <li>⏳ <span>מתרגלים המתנה: קופה שקופה שרואים בה את הכסף מצטבר.</span></li>
+      <li>🛍️ <span>בסופר מסבירים שלכל דבר יש מחיר ושצריך לבחור.</span></li>
+    </ul></div>
+    <div class="panel" id="a2"><h3>🎒 בית ספר יסודי</h3><ul>
+      <li>💵 <span>מתחילים דמי כיס קבועים ומשתמשים בשיטת שלוש הצנצנות.</span></li>
+      <li>🎯 <span>מציבים מטרת חיסכון קטנה (צעצוע, ספר) ומסמנים התקדמות.</span></li>
+      <li>⚖️ <span>מדברים על "צריך" מול "רוצה" לפני כל קנייה.</span></li>
+    </ul></div>
+    <div class="panel" id="a3"><h3>📱 חטיבת ביניים</h3><ul>
+      <li>🏦 <span>פותחים יחד חשבון חיסכון לילדים ומבינים מהי ריבית.</span></li>
+      <li>🧾 <span>מנהלים תקציב חודשי פשוט, למשל לבילויים עם חברים.</span></li>
+      <li>🕵️ <span>לומדים לזהות פרסומות ורכישות בתוך משחקים ואפליקציות.</span></li>
+    </ul></div>
+    <div class="panel" id="a4"><h3>🚀 תיכון ומעלה</h3><ul>
+      <li>💼 <span>עבודה ראשונה: מבינים תלוש שכר, מסים וזכויות עובדים.</span></li>
+      <li>💳 <span>מכירים כרטיס חיוב ואשראי, ומה המחיר של חוב והלוואות.</span></li>
+      <li>📈 <span>מדברים על חיסכון לטווח ארוך, השקעות וסיכון מול סיכוי.</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>חידון הכסף הגדול</h2>
+    <p class="lead">חמש שאלות קצרות. כמה תצליחו?</p>
+    <div class="quiz" id="quizBox"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>5 טיפים להורים</h2>
+    <p class="lead">הילדים לומדים בעיקר ממה שהם רואים בבית.</p>
+    <div class="tips">
+      <div class="tip"><b>דברו על כסף בפתיחות</b><p>כסף לא צריך להיות סוד. שתפו בהחלטות פשוטות כמו בחירת מוצר בסופר.</p></div>
+      <div class="tip"><b>תנו להם לטעות</b><p>טעות קטנה עם 20 ₪ עכשיו חוסכת טעות גדולה בעתיד. אל תמהרו "להציל".</p></div>
+      <div class="tip"><b>היו דוגמה אישית</b><p>ילדים מחקים. כשהם רואים אתכם משווים מחירים וחוסכים, הם יעשו אותו דבר.</p></div>
+      <div class="tip"><b>הפכו את זה למשחק</b><p>משחקי קופסה, חנות ביתית ואתגרי חיסכון משפחתיים הופכים את הלמידה לחוויה.</p></div>
+      <div class="tip"><b>חגגו הצלחות</b><p>הגעתם למטרת חיסכון? חגגו! החיזוק החיובי בונה הרגל לכל החיים.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>🐷 כסף קטן, חלומות גדולים</strong>
+    אתר לימודי לחינוך פיננסי לילדים ולמשפחות. התוכן כללי ואינו מהווה ייעוץ פיננסי.
+  </div>
+</footer>
+
+<script>
+const fmt = n => "₪" + Math.round(n).toLocaleString("he-IL");
+
+/* ---- three jars ---- */
+const amount = document.getElementById("amount");
+const ranges = [0,1,2].map(i => document.getElementById("r"+i));
+function balance(changed){
+  // keep total at 100% by adjusting the other two proportionally
+  const vals = ranges.map(r => +r.value);
+  const others = [0,1,2].filter(i => i !== changed);
+  const rest = 100 - vals[changed];
+  const sumOthers = vals[others[0]] + vals[others[1]];
+  if (sumOthers === 0){ vals[others[0]] = rest/2; vals[others[1]] = rest/2; }
+  else { others.forEach(i => vals[i] = vals[i] / sumOthers * rest); }
+  let r0 = Math.round(vals[others[0]]);
+  vals[others[0]] = r0; vals[others[1]] = rest - r0;
+  others.forEach(i => ranges[i].value = vals[i]);
+  drawJars();
+}
+function drawJars(){
+  const a = Math.max(0, +amount.value || 0);
+  ranges.forEach((r,i) => {
+    const pct = +r.value;
+    document.getElementById("s"+i).textContent = fmt(a * pct / 100);
+    document.getElementById("p"+i).textContent = pct + "%";
+    document.getElementById("f"+i).style.height = pct + "%";
+  });
+}
+ranges.forEach((r,i) => r.addEventListener("input", () => balance(i)));
+amount.addEventListener("input", drawJars);
+drawJars();
+
+/* ---- compound interest ---- */
+const m = document.getElementById("monthly"), y = document.getElementById("years"), rt = document.getElementById("rate");
+function calc(){
+  const monthly = +m.value, years = +y.value, rate = +rt.value / 100 / 12;
+  document.getElementById("vMonthly").textContent = fmt(monthly);
+  document.getElementById("vYears").textContent = years + (years === 1 ? " שנה" : " שנים");
+  document.getElementById("vRate").textContent = rt.value + "%";
+  let bal = 0; const rows = [];
+  for (let mo = 1; mo <= years * 12; mo++){
+    bal = bal * (1 + rate) + monthly;
+    if (mo % 12 === 0) rows.push({bal, dep: monthly * mo});
+  }
+  const dep = monthly * years * 12;
+  document.getElementById("total").textContent = fmt(bal);
+  document.getElementById("split").textContent = `הפקדתם ${fmt(dep)} והריבית הוסיפה ${fmt(bal - dep)}`;
+  const max = rows[rows.length-1].bal;
+  document.getElementById("chart").innerHTML = rows.map(r =>
+    `<div class="bar" style="height:${r.bal/max*100}%" title="${fmt(r.bal)}"><i style="height:${r.dep/r.bal*100}%"></i></div>`
+  ).join("");
+}
+[m,y,rt].forEach(el => el.addEventListener("input", calc));
+calc();
+
+/* ---- age tabs ---- */
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab,.panel").forEach(e => e.classList.remove("on"));
+  t.classList.add("on");
+  document.getElementById(t.dataset.p).classList.add("on");
+}));
+
+/* ---- quiz ---- */
+const Q = [
+  {q:"קיבלת 20 ₪ ממתנה. מה הצעד הכי חכם?", o:["לקנות מיד ממתקים בכל הסכום","לחלק: חלק לחיסכון, חלק להוצאה וחלק לנתינה","לשכוח מהכסף במגירה"], a:1, e:"חלוקה לצנצנות עוזרת ליהנות היום וגם לחשוב על מחר."},
+  {q:"מה ההבדל בין 'צריך' ל'רוצה'?", o:["אין הבדל","'צריך' זה דבר הכרחי, 'רוצה' זה דבר שנחמד שיהיה","'רוצה' תמיד חשוב יותר"], a:1, e:"אוכל ונעליים הם 'צריך'. משחק חדש הוא בדרך כלל 'רוצה'."},
+  {q:"מה זאת ריבית בחיסכון?", o:["קנס על חיסכון","תשלום שהבנק נותן לך על הכסף שהשארת אצלו","עמלה על משיכת כסף"], a:1, e:"כשחוסכים בבנק, הכסף שלך 'עובד' ומרוויח עוד קצת כסף."},
+  {q:"ראית שני מוצרים זהים במחירים שונים. מה עושים?", o:["קונים את היקר, הוא בטח טוב יותר","משווים ובוחרים את המשתלם","קונים את שניהם"], a:1, e:"השוואת מחירים היא אחד ההרגלים החשובים ביותר."},
+  {q:"משחק בטלפון מציע 'יהלומים' בכסף אמיתי. מה נכון?", o:["זה בחינם, אפשר ללחוץ","זה כסף אמיתי, כדאי לשאול הורה ולחשוב פעמיים","יהלומים תמיד שווים את זה"], a:1, e:"רכישות בתוך משחקים הן כסף אמיתי לכל דבר."}
+];
+let qi = 0, score = 0;
+const box = document.getElementById("quizBox");
+function showQ(){
+  if (qi >= Q.length){
+    const msg = score === 5 ? "אלופי הכסף! 🏆" : score >= 3 ? "כל הכבוד! אתם בדרך הנכונה 👏" : "התחלה טובה, נסו שוב 💪";
+    box.innerHTML = `<div class="progress"><div style="width:100%"></div></div>
+      <div class="final">${score === 5 ? "🏆" : score >= 3 ? "🌟" : "🌱"}</div>
+      <div class="q">צברתם ${score} מתוך ${Q.length}</div><p class="explain">${msg}</p>
+      <button class="btn" id="again">לשחק שוב</button>`;
+    document.getElementById("again").onclick = () => { qi = 0; score = 0; showQ(); };
+    return;
+  }
+  const item = Q[qi];
+  box.innerHTML = `<div class="progress"><div style="width:${qi/Q.length*100}%"></div></div>
+    <div style="color:var(--muted);margin-bottom:6px">שאלה ${qi+1} מתוך ${Q.length}</div>
+    <div class="q">${item.q}</div>
+    <div class="opts">${item.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+    <p class="explain"></p>`;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    box.querySelectorAll(".opt").forEach(x => x.disabled = true);
+    box.querySelectorAll(".opt")[item.a].classList.add("right");
+    if (i === item.a) score++; else b.classList.add("wrong");
+    box.querySelector(".explain").textContent = (i === item.a ? "נכון! " : "לא בדיוק. ") + item.e;
+    setTimeout(() => { qi++; showQ(); }, 1900);
+  });
+}
+showQ();
+</script>
+</body>
+</html>
